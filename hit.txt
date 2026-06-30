@@ -1,2 +1,30 @@
-aaa
-bbb
+git使用流程
+git status 获取初始状态，会提示不是一个仓库，是因为没有声明
+git init  初始化仓库，显示已经初始化demo为一个空的 Git 仓库啦
+再次git status 目录已经成为一个 Git 仓库了，并且默认进入 Git 仓库的master分支
+git add hit.txt命令，将hit.txt文件添加到 Git 仓库，没有报错，就说明命令已经执行啦
+git status查看仓库状态，git add命令并没有把文件提交到 Git 仓库，而是把文件添加到了「临时缓冲区」，这个命令有效防止了我们错误提交的可能性
+git commit -m "text commit" 提交到本地仓库，其中commit表示提交，-m表示提交信息，提交信息写在双引号""内
+git log  查看commit日志
+git branch 查看分支，带星号的表示当前分支，可以用git branch a来创建a分支
+git checkout 切换分支，比如git checkout a，切换到a分支，创建分支的同时，直接切换到新分支，命令为git checkout -b，在当前分支下，创建b分支，b为子分支
+git merge a命令，将a分支合并到当前分支
+git branch -d a命令，删除a分支 ，git branch -D 强制删除
+git tag v1.0命令，为当前分支添加标签 git checkout v1.0即可切换到该标签下的代码状态
+
+
+利用 SSH 完成 Git 与 GitHub 的绑定
+
+ssh-keygen -t rsa命令，表示我们指定 RSA 算法生成密钥
+然后敲三次回车键，期间不需要输入密码
+之后就就会生成两个文件，分别为id_rsa和id_rsa.pub，即密钥id_rsa和公钥id_rsa.pub. 
+对于这两个文件，其都为隐藏文件，默认生成在以下目录C:\Documents and Settings\username\\.ssh
+公钥id_rsa.pub的内容添加到 GitHub
+ssh -T git@github.com进行测试
+
+
+
+
+
+
+
